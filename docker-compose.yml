@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+  mongo:
+    image: mongo:7.0
+    container_name: etl_project
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: suny
+      MONGO_INITDB_ROOT_PASSWORD: suny123
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongo_projectdb:/data/db
+
+  mongo-express:
+    image: mongo-express:1.0
+    container_name: mongo_express_etlproject
+    depends_on:
+      - mongo
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: suny
+      ME_CONFIG_MONGODB_ADMINPASSWORD: suny123
+      ME_CONFIG_MONGODB_SERVER: mongo
+      ME_CONFIG_BASICAUTH_USERNAME: suny
+      ME_CONFIG_BASICAUTH_PASSWORD: suny123
+    ports:
+      - "8082:8081" #http://localhost:8082/ this is the link to access to mongo
+    restart: always
+
+
+volumes:
+  mongo_projectdb:

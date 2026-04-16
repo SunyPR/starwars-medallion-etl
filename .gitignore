@@ -1,0 +1,13 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Virtual Environments
+venv/
+.env
+
+# Docker data (Important based on your screenshot)
+etl_project/
+
+# OS specific files
+.DS_Store
